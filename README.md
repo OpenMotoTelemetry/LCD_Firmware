@@ -19,8 +19,8 @@ The program running on the ESP32 SoC will have many functions. Here is a short l
     - Read magnetometer (for cardinal direction- TBD if wanted in final project)
 - [x] Show G-G diagram 
     - *Note: Currently uses onboard IMU for demonstration purpose*
-- [ ] Show lean angle diagram
-- [ ] Show lap-time / stop-watch
+- [x] Show lean angle diagram
+- [x] Show lap-time / stop-watch
 - [ ] Record data to SD 
 - [ ] Incorporate GPS for automatic track lap-timing and GPS-correlated data
 
