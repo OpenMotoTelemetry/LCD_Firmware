@@ -1,2 +1,12 @@
-idf_component_register(SRCS "gg_diagram.c" "main.c" "data_source_esp32.c" "display_init.c"
-                    INCLUDE_DIRS ".")
+idf_component_register(
+    SRCS
+        "main.c"
+        "display_init.c"
+        "imu_qmi8658.c"
+        "data_source_esp32.c"
+        "lean_data_source_esp32.c"
+        "gg_diagram.c"
+        "lean_angle_gauge.c"
+    INCLUDE_DIRS
+        "."
+)

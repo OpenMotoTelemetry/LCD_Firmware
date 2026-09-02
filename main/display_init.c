@@ -4,25 +4,21 @@
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_vendor.h"
 #include "esp_log.h"
+#include <stdbool.h>
 
 static const char *TAG = "display_init";
 
-/* Confirmed pin assignments for the Waveshare ESP32-S3-Touch-LCD-2.8
- * (ST7789, 240x320), taken from Waveshare's own demo source
- * (main/LCD_Driver/ST7789.h in their ESP-IDF demo package). */
 #define PIN_LCD_MOSI     45
 #define PIN_LCD_SCLK     40
 #define PIN_LCD_CS       42
 #define PIN_LCD_DC       41
 #define PIN_LCD_RST      39
 #define PIN_LCD_BL       5
-#define PIN_LCD_MISO    -1  /* not used, write-only display */
+#define PIN_LCD_MISO    -1
 
-/* Panel's native orientation is 240x320 portrait; these reflect the logical
- * landscape resolution after the swap_xy/mirror rotation applied below. */
 #define LCD_H_RES        320
 #define LCD_V_RES         240
-#define LCD_SPI_HOST      SPI3_HOST   /* matches Waveshare's LCD_HOST = SPI3_HOST */
+#define LCD_SPI_HOST      SPI3_HOST
 #define LCD_PIXEL_CLOCK_HZ (80 * 1000 * 1000)
 
 esp_lcd_panel_handle_t display_init(void)
@@ -61,13 +57,10 @@ esp_lcd_panel_handle_t display_init(void)
 
     ESP_ERROR_CHECK(esp_lcd_panel_reset(panel_handle));
     ESP_ERROR_CHECK(esp_lcd_panel_init(panel_handle));
-    ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel_handle, true)); /* standard for this ST7789 module */
+    ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel_handle, true));
 
-    /* Rotate 90 deg to landscape. NOT verified on real hardware -- if the
-     * image comes up mirrored or upside-down, try flipping the two mirror_x
-     * argument (last two args) to (false, true) instead. */
     ESP_ERROR_CHECK(esp_lcd_panel_swap_xy(panel_handle, true));
-    ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel_handle, true, false));
+    ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel_handle, false, true));
 
     ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel_handle, true));
 
